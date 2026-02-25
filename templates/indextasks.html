@@ -20,25 +20,36 @@
         <a href="{{ url_for('tasks.get_all_tasks', filter='pending') }}">Только невыполненные</a>
     </div>
 
+    <!-- НОВЫЕ КНОПКИ СОРТИРОВКИ -->
+    <div class="filter-links" style="margin-top: 5px;">
+        <a href="{{ url_for('tasks.get_all_tasks', filter=request.args.get('filter'), sort='desc') }}" {% if sort == 'desc' %}style="background: #667eea; color: white;"{% endif %}>⬇️ Сначала новые</a>
+        <a href="{{ url_for('tasks.get_all_tasks', filter=request.args.get('filter'), sort='asc') }}" {% if sort == 'asc' %}style="background: #667eea; color: white;"{% endif %}>⬆️ Сначала старые</a>
+    </div>
+
     <ul class="task-list">
     {% for task in tasks %}
         <li>
             <div class="task-info">
                 <a href="{{ url_for('tasks.get_task', task_id=task.id) }}">{{ task.title }}</a>
                 <span class="status {{ task.status.replace(' ', '-') }}">{{ task.status }}</span>
+                <br>
+                <small style="color: #666;">{{ task.created_at.strftime('%d.%m.%Y') }}</small>  <!-- НОВОЕ -->
             </div>
             <div class="task-actions">
-                <form action="{{ url_for('tasks.toggle_task', task_id=task.id) }}" method="post">
+                <a href="{{ url_for('tasks.edit_task', task_id=task.id) }}" style="padding: 8px 15px; background: #ffa500; color: white; text-decoration: none; border-radius: 5px;">✏️</a>  <!-- НОВОЕ -->
+
+                <form action="{{ url_for('tasks.toggle_task', task_id=task.id) }}" method="post" style="display: inline;">
                     <button type="submit">
                         {% if task.status == 'в процессе' %}
-                            ✅ Выполнить
+                            ✅
                         {% else %}
-                            ↩️ Вернуть
+                            ↩️
                         {% endif %}
                     </button>
                 </form>
-                <form action="{{ url_for('tasks.delete_task', task_id=task.id) }}" method="post">
-                    <button type="submit" class="delete-btn" onclick="return confirm('Удалить задачу?')">🗑️ Удалить</button>
+
+                <form action="{{ url_for('tasks.delete_task', task_id=task.id) }}" method="post" style="display: inline;">
+                    <button type="submit" class="delete-btn" onclick="return confirm('Удалить задачу?')">🗑️</button>
                 </form>
             </div>
         </li>

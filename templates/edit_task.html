@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Task{% endblock %}
+
+{% block content %}
+    <h1>Edit Task</h1>
+    
+    <form method="post">
+        <input type="text" name="title" placeholder="Task title" value="{{ task.title }}" required>
+        <textarea name="description" placeholder="Task description">{{ task.description }}</textarea>
+        
+        <div class="radio-group">
+            <label>
+                <input type="radio" name="status" value="в процессе" {% if task.status == 'в процессе' %}checked{% endif %}> 🔄 В процессе
+            </label>
+            <label>
+                <input type="radio" name="status" value="выполнено" {% if task.status == 'выполнено' %}checked{% endif %}> ✅ Выполнено
+            </label>
+        </div>
+        
+        <button type="submit">💾 Save Changes</button>
+    </form>
+    
+    <a href="{{ url_for('tasks.get_task', task_id=task.id) }}" class="back-link">← Back to task</a>
+{% endblock %}

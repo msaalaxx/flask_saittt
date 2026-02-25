@@ -9,11 +9,14 @@
         <p><strong>Status:</strong> 
             <span class="status {{ task.status.replace(' ', '-') }}">{{ task.status }}</span>
         </p>
+        <p><strong>Created:</strong> {{ task.created_at.strftime('%d.%m.%Y %H:%M') }}</p>  <!-- НОВОЕ -->
         <p><strong>Description:</strong></p>
         <p>{{ task.description or 'No description provided' }}</p>
     </div>
-    
+
     <div class="task-actions">
+        <a href="{{ url_for('tasks.edit_task', task_id=task.id) }}" class="add-link" style="background: #ffa500;">✏️ Edit</a>  <!-- НОВАЯ КНОПКА -->
+
         <form action="{{ url_for('tasks.toggle_task', task_id=task.id) }}" method="post" style="display: inline;">
             <button type="submit">
                 {% if task.status == 'в процессе' %}
@@ -23,6 +26,7 @@
                 {% endif %}
             </button>
         </form>
+
         <form action="{{ url_for('tasks.delete_task', task_id=task.id) }}" method="post" style="display: inline;">
             <button type="submit" class="delete-btn" onclick="return confirm('Удалить задачу?')">🗑️ Delete</button>
         </form>
