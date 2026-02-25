@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ task.title }}</h1>
+    
+    <div class="task-detail">
+        <p><strong>Status:</strong> 
+            <span class="status {{ task.status.replace(' ', '-') }}">{{ task.status }}</span>
+        </p>
+        <p><strong>Description:</strong></p>
+        <p>{{ task.description or 'No description provided' }}</p>
+    </div>
+    
+    <div class="task-actions">
+        <form action="{{ url_for('tasks.toggle_task', task_id=task.id) }}" method="post" style="display: inline;">
+            <button type="submit">
+                {% if task.status == 'в процессе' %}
+                    ✅ Mark as Done
+                {% else %}
+                    ↩️ Mark as In Progress
+                {% endif %}
+            </button>
+        </form>
+        <form action="{{ url_for('tasks.delete_task', task_id=task.id) }}" method="post" style="display: inline;">
+            <button type="submit" class="delete-btn" onclick="return confirm('Удалить задачу?')">🗑️ Delete</button>
+        </form>
+    </div>
+    
+    <a href="{{ url_for('tasks.get_all_tasks') }}" class="back-link">← Back to list</a>
+{% endblock %}

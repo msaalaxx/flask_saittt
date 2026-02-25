@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Tasks List{% endblock %}
+
+{% block content %}
+    <h1>Tasks List</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flash-messages">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <div class="filter-links">
+        <a href="{{ url_for('tasks.get_all_tasks') }}">Все задачи</a>
+        <a href="{{ url_for('tasks.get_all_tasks', filter='pending') }}">Только невыполненные</a>
+    </div>
+
+    <ul class="task-list">
+    {% for task in tasks %}
+        <li>
+            <div class="task-info">
+                <a href="{{ url_for('tasks.get_task', task_id=task.id) }}">{{ task.title }}</a>
+                <span class="status {{ task.status.replace(' ', '-') }}">{{ task.status }}</span>
+            </div>
+            <div class="task-actions">
+                <form action="{{ url_for('tasks.toggle_task', task_id=task.id) }}" method="post">
+                    <button type="submit">
+                        {% if task.status == 'в процессе' %}
+                            ✅ Выполнить
+                        {% else %}
+                            ↩️ Вернуть
+                        {% endif %}
+                    </button>
+                </form>
+                <form action="{{ url_for('tasks.delete_task', task_id=task.id) }}" method="post">
+                    <button type="submit" class="delete-btn" onclick="return confirm('Удалить задачу?')">🗑️ Удалить</button>
+                </form>
+            </div>
+        </li>
+    {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('tasks.add_task') }}" class="add-link">➕ Add New Task</a>
+{% endblock %}
